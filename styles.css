@@ -1,7 +1,7 @@
-/* Hallmark · shape: Obsidian Archive · genre: atmospheric · theme: custom · job: hire · idea: "A dark warm basalt exhibition space spotlighting Grantha, SwiftRAG, and Vogue Trends as full-scale captured chapters" · vibe: "Warm obsidian, sculptural, archival, bold, tactile, unhurried"
- * paper: oklch(13.8% 0.01 58) · accent: oklch(76.5% 0.145 68) · display: Clash Display · body: Satoshi · hero: Reversed Stage with sunlit portrait on five left columns and Clash Display headline on seven right columns · nav: edge-aligned wordmark with main-work anchors and resume outline control · footer: closing statement over direct links and colophon · imagery: photographs and the product · signature: dual full-bleed Grantha 3D manuscript and 13,358-book galaxy showcase leading three captured main works
+/* Hallmark · shape: Optical Cluster Chamber · genre: atmospheric · theme: custom · job: hire · idea: "A precision darkroom optical chamber unifying a studio-lit 3D holographic portrait cluster with four captured flagship systems" · vibe: "Optical obsidian, holographic, calibrated, architectural, executive, kinetic"
+ * paper: oklch(12.2% 0.015 238) · accent: oklch(78.5% 0.13 74) · display: Clash Display · body: Satoshi · hero: Reversed Stage with studio-lit 5,440-particle optical hologram chamber on left and Clash Display headline on right · nav: edge-aligned wordmark with main-work anchors and resume outline control · footer: closing statement over direct links and colophon · imagery: the product · signature: studio-balanced 3D holographic portrait and unified optical specimen frames across every section
  * axes: dark/display-condensed/warm · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: R, cut extra repository rows into a clean two-by-two archive grid so the three main works own the page */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: E, extended the hologram's optical dot-matrix and corner registration ticks across every specimen frame and band so the entire site shares one material */
 @import url("./tokens.css");
 @import url("./base.css");
 
@@ -31,8 +31,8 @@ body {
   position: sticky;
   top: 0;
   z-index: var(--z-sticky-nav);
-  background: color-mix(in oklab, var(--color-paper) 90%, transparent);
-  backdrop-filter: blur(12px);
+  background: color-mix(in oklab, var(--color-paper) 88%, transparent);
+  backdrop-filter: blur(14px);
   border-bottom: var(--rule-hair) solid var(--color-rule);
 }
 
@@ -47,8 +47,9 @@ body {
 .wordmark {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: var(--text-lg);
-  letter-spacing: -0.015em;
+  font-size: var(--text-xl);
+  line-height: 1.2;
+  letter-spacing: 0.02em;
   text-decoration: none;
   white-space: nowrap;
   color: var(--color-ink);
@@ -78,8 +79,9 @@ body {
   color: var(--color-ink);
 }
 
-/* Controls: all eight states, one primary filled recipe */
+/* Controls: solid-yet-clustered optical buttons with Emil Kowalski tactile 0.975 press */
 .btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -88,7 +90,9 @@ body {
   padding: 0 var(--space-lg);
   border: var(--rule-hair) solid var(--color-accent);
   border-radius: var(--radius-input);
-  background: var(--color-accent);
+  background-color: var(--color-accent);
+  background-image: radial-gradient(circle, color-mix(in oklab, var(--color-paper) 16%, transparent) 1px, transparent 1px);
+  background-size: 5px 5px;
   color: var(--color-accent-ink);
   font-family: var(--font-body);
   font-size: var(--text-sm);
@@ -97,17 +101,19 @@ body {
   white-space: nowrap;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+  overflow: visible;
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--color-ink) 32%, transparent);
+  transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
 }
 
 .btn:hover {
-  background: var(--color-ink);
+  background-color: color-mix(in oklab, var(--color-accent) 88%, var(--color-ink));
   border-color: var(--color-ink);
   color: var(--color-paper);
 }
 
 .btn:active {
-  transform: translateY(1px);
+  transform: scale(0.975);
 }
 
 .btn:focus-visible {
@@ -127,22 +133,59 @@ body {
 }
 
 .btn--quiet {
-  background: transparent;
+  background-color: var(--color-paper-2);
+  background-image: radial-gradient(circle, color-mix(in oklab, var(--color-glint) 16%, transparent) 1px, transparent 1px);
+  background-size: 5px 5px;
   color: var(--color-ink);
-  border-color: var(--color-rule);
+  border-color: color-mix(in oklab, var(--color-glint) 28%, var(--color-rule));
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--color-glint) 18%, transparent);
 }
 
 .btn--quiet:hover {
-  background: var(--color-paper-2);
-  border-color: var(--color-muted);
+  background-color: var(--color-paper-3);
+  border-color: var(--color-accent);
   color: var(--color-ink);
+}
+
+.btn-holo-canvas {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.js .btn.is-holo-btn-ready {
+  -webkit-text-fill-color: transparent;
+}
+
+/* Holographic dot-cluster typography overlays (semantic DOM text stays accessible & visible without JS) */
+.holo-text {
+  position: relative;
+  display: inline-block;
+  cursor: crosshair;
+}
+
+.js .holo-text.is-holo-ready {
+  -webkit-text-fill-color: transparent;
+}
+
+.js .holo-text.is-holo-ready::selection {
+  -webkit-text-fill-color: var(--color-paper);
+  background: var(--color-accent);
+}
+
+.holo-text-canvas {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+  z-index: 2;
 }
 
 /* Typographic hierarchy */
 h1 {
   font-size: var(--text-display);
   font-weight: 600;
-  line-height: 1.04;
+  line-height: 1.05;
   letter-spacing: var(--tracking-display);
   max-inline-size: 15ch;
 }
@@ -159,7 +202,7 @@ h3 {
   font-size: var(--text-title);
   font-weight: 600;
   line-height: 1.2;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.01em;
   max-inline-size: 28ch;
 }
 
@@ -170,7 +213,7 @@ h3 {
   max-inline-size: 52ch;
 }
 
-/* Hero: Reversed Stage (Portrait Left 5fr / Headline Right 7fr) */
+/* Hero: Studio Holographic Chamber (5.5fr Left / 6.5fr Right) */
 .hero {
   min-height: calc(100svh - 73px);
   display: flex;
@@ -180,27 +223,91 @@ h3 {
 
 .intro-grid {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: var(--space-3xl);
+  grid-template-columns: minmax(0, 5.5fr) minmax(0, 6.5fr);
+  gap: var(--space-2xl);
   align-items: center;
 }
 
-.intro-portrait {
+/* Precision optical chamber shared by the hero hologram and software specimen frames */
+.holo-stage {
+  position: relative;
   margin: 0;
   height: clamp(480px, 68svh, 640px);
   width: 100%;
   border-radius: var(--radius-card);
-  background: var(--color-paper-2);
+  background-color: var(--color-paper);
+  background-image:
+    radial-gradient(circle at 50% 44%, color-mix(in oklab, var(--color-paper-3) 72%, transparent), transparent 72%),
+    radial-gradient(circle, color-mix(in oklab, var(--color-glint) 12%, transparent) 1px, transparent 1px);
+  background-size: 100% 100%, 26px 26px;
+  color: var(--color-ink);
+  border: var(--rule-hair) solid var(--color-rule);
+  overflow: hidden;
+  box-shadow: var(--shadow-card), inset 0 1px 0 color-mix(in oklab, var(--color-glint) 16%, transparent);
 }
 
-.intro-portrait > img {
+/* Calibrated corner registration ticks on the optical chamber */
+.holo-stage::before,
+.holo-stage::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+  z-index: var(--z-raised);
+  border-color: color-mix(in oklab, var(--color-glint) 45%, transparent);
+  border-style: solid;
+}
+
+.holo-stage::before {
+  top: var(--space-sm);
+  left: var(--space-sm);
+  border-width: 1px 0 0 1px;
+}
+
+.holo-stage::after {
+  top: var(--space-sm);
+  right: var(--space-sm);
+  border-width: 1px 1px 0 0;
+}
+
+.holo-canvas {
+  display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: 50% 20%;
-  border-radius: var(--radius-card);
-  outline: var(--rule-hair) solid color-mix(in oklab, var(--color-ink) 14%, transparent);
-  outline-offset: -1px;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+
+.holo-controls {
+  position: absolute;
+  left: var(--space-md);
+  right: var(--space-md);
+  bottom: var(--space-md);
+  z-index: var(--z-raised);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
+  pointer-events: none;
+}
+
+.holo-controls .btn {
+  pointer-events: auto;
+  min-height: 44px;
+  padding: 0 var(--space-md);
+  background-color: color-mix(in oklab, var(--color-paper-2) 90%, transparent);
+  backdrop-filter: blur(8px);
+}
+
+.holo-controls .btn:hover {
+  background-color: var(--color-paper-3);
+  border-color: var(--color-accent);
+  color: var(--color-ink);
+}
+
+html:not(.js) .holo-controls {
+  display: none;
 }
 
 .intro-copy {
@@ -231,11 +338,15 @@ h3 {
   transform: none;
 }
 
-/* Varied section rhythm across the surface ladder */
+/* Site-wide holographic optical surface ladder: alternating optical dot-lattice chambers & darkroom canvas */
 .band-elevated {
-  background: var(--color-paper-2);
+  background-color: var(--color-paper-2);
+  background-image: radial-gradient(circle, color-mix(in oklab, var(--color-glint) 10%, transparent) 1px, transparent 1px);
+  background-size: 28px 28px;
   color: var(--color-ink);
   padding-block: var(--section-gap-s);
+  border-top: var(--rule-hair) solid var(--color-rule);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
 }
 
 .section-canvas {
@@ -243,8 +354,7 @@ h3 {
 }
 
 .section-archive {
-  padding-block: var(--section-gap) var(--section-gap-l);
-  border-top: var(--rule-hair) solid var(--color-rule);
+  padding-block: var(--section-gap-s) var(--section-gap);
 }
 
 .head-split {
@@ -262,7 +372,7 @@ h3 {
   margin-bottom: var(--space-2xl);
 }
 
-/* Main Work 1: Grantha 12-column Showcase (7fr + 5fr asymmetric pair) */
+/* Calibrated Optical Specimen Frames for all 4 featured works */
 .showcase-pair {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
@@ -271,13 +381,21 @@ h3 {
 }
 
 .product-frame {
+  position: relative;
   margin: 0;
   aspect-ratio: 16 / 10;
   min-height: 320px;
   border-radius: var(--radius-card);
   overflow: hidden;
   background: var(--color-paper);
-  box-shadow: var(--shadow-card);
+  color: var(--color-ink);
+  border: var(--rule-hair) solid var(--color-rule);
+  box-shadow: var(--shadow-card), inset 0 1px 0 color-mix(in oklab, var(--color-glint) 16%, transparent);
+  transition: border-color var(--dur-short) var(--ease-out);
+}
+
+.product-frame:hover {
+  border-color: color-mix(in oklab, var(--color-glint) 55%, var(--color-rule));
 }
 
 .product-frame > img {
@@ -285,8 +403,6 @@ h3 {
   height: 100%;
   object-fit: cover;
   object-position: top center;
-  outline: var(--rule-hair) solid color-mix(in oklab, var(--color-ink) 12%, transparent);
-  outline-offset: -1px;
 }
 
 .showcase-foot {
@@ -300,7 +416,7 @@ h3 {
   border-top: var(--rule-hair) solid var(--color-rule);
 }
 
-/* Main Works 2 & 3: Alternating Splits (5/7 then 6/6) */
+/* Alternating Splits across TetherLM, SwiftRAG, and Vogue Trends */
 .work-split {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
@@ -342,34 +458,45 @@ h3 {
   text-decoration: underline;
   text-decoration-color: var(--color-accent);
   text-underline-offset: 0.22em;
-  transition: color var(--dur-micro) var(--ease-out);
+  transition: color var(--dur-micro) var(--ease-out), text-decoration-color var(--dur-micro) var(--ease-out);
 }
 
 .text-link:hover {
   color: var(--color-accent);
+  text-decoration-color: var(--color-glint);
 }
 
-/* Secondary Engineering Archive: 2x2 Hairlined Architectural Grid */
+/* Secondary Engineering Archive: 2x2 Optical Grid with pointer-tracking micro-sheen */
 .archive-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  border-top: var(--rule-hair) solid var(--color-ink);
+  border-top: var(--rule-hair) solid color-mix(in oklab, var(--color-glint) 45%, var(--color-rule));
 }
 
 .archive-cell {
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: var(--space-md);
-  min-height: 240px;
-  padding: var(--space-xl) var(--space-xl) var(--space-xl) 0;
+  min-height: 230px;
+  padding: var(--space-xl);
   border-bottom: var(--rule-hair) solid var(--color-rule);
+  background: transparent;
+  transition: background-color var(--dur-short) var(--ease-out);
+}
+
+.archive-cell:nth-child(odd) {
+  padding-left: 0;
 }
 
 .archive-cell:nth-child(even) {
-  padding-left: var(--space-xl);
   padding-right: 0;
   border-left: var(--rule-hair) solid var(--color-rule);
+}
+
+.archive-cell:hover {
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), color-mix(in oklab, var(--color-glint) 8%, transparent), transparent 72%);
 }
 
 .archive-cell p {
@@ -471,6 +598,10 @@ h3 {
 .site-footer {
   padding-block: var(--section-gap) var(--space-2xl);
   border-top: var(--rule-hair) solid var(--color-rule);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  background-image: radial-gradient(circle, color-mix(in oklab, var(--color-glint) 8%, transparent) 1px, transparent 1px);
+  background-size: 32px 32px;
 }
 
 .footer-statement {
@@ -538,12 +669,10 @@ h3 {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .intro-portrait {
+  .holo-stage {
     order: 2;
-    height: auto;
-    aspect-ratio: 4 / 4.4;
-    max-width: 440px;
-    max-height: 480px;
+    height: 460px;
+    max-width: 480px;
   }
 
   .work-split--reverse .product-frame {
@@ -555,6 +684,7 @@ h3 {
   }
 
   .archive-cell,
+  .archive-cell:nth-child(odd),
   .archive-cell:nth-child(even) {
     min-height: 0;
     padding-inline: 0;
@@ -595,6 +725,166 @@ h3 {
   .nav-bar .btn {
     padding: 0 var(--space-md);
   }
+
+  .holo-stage {
+    height: 400px;
+  }
+}
+
+/* Whole-Site Cinematic Cluster Navigator & Floating Solid-Clustered Controls */
+main,
+.site-footer {
+  transition: opacity 340ms var(--ease-out), filter 340ms var(--ease-out);
+}
+
+body.is-cluster-open main,
+body.is-cluster-open .site-footer {
+  opacity: 0.04;
+  filter: blur(8px);
+  pointer-events: none;
+}
+
+.cluster-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  background-color: color-mix(in oklab, var(--color-paper) 80%, transparent);
+  background-image:
+    radial-gradient(circle at 50% 48%, color-mix(in oklab, var(--color-paper-3) 42%, transparent), transparent 68%),
+    radial-gradient(circle, color-mix(in oklab, var(--color-glint) 8%, transparent) 1px, transparent 1px);
+  background-size: 100% 100%, 32px 32px;
+  color: var(--color-ink);
+  opacity: 0;
+  backdrop-filter: blur(0px);
+  transition: opacity 300ms var(--ease-out), backdrop-filter 340ms var(--ease-out);
+}
+
+.cluster-overlay.is-backdrop-in {
+  opacity: 1;
+  backdrop-filter: blur(18px) saturate(1.25);
+}
+
+.cluster-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+}
+
+.cluster-hud {
+  position: fixed;
+  top: var(--space-md);
+  right: var(--gutter);
+  z-index: var(--z-toast);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+/* Apple Liquid Glass Pill Control */
+.cluster-glass-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 var(--space-lg);
+  border-radius: var(--radius-pill);
+  border: var(--rule-hair) solid color-mix(in oklab, var(--color-ink) 24%, transparent);
+  background: linear-gradient(
+    155deg,
+    color-mix(in oklab, var(--color-ink) 14%, transparent),
+    color-mix(in oklab, var(--color-paper-2) 52%, transparent) 58%,
+    color-mix(in oklab, var(--color-ink) 7%, transparent)
+  );
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  backdrop-filter: blur(22px) saturate(1.45);
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--color-ink) 34%, transparent),
+    inset 0 -1px 0 color-mix(in oklab, var(--color-paper) 55%, transparent),
+    0 12px 32px color-mix(in oklab, var(--color-paper) 60%, transparent);
+  transition: transform var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+}
+
+.cluster-glass-pill:hover {
+  border-color: color-mix(in oklab, var(--color-ink) 44%, transparent);
+  transform: translateY(-1px);
+}
+
+.cluster-glass-pill:active {
+  transform: scale(0.975);
+}
+
+.cluster-nodes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Floating Solid-Clustered Section Buttons (matching Open GitHub dot-matrix style, floating in space) */
+.cluster-node {
+  position: absolute;
+  transform: translate(-50%, -50%) scale(1);
+  pointer-events: auto;
+  min-height: 56px;
+  min-width: 172px;
+  padding: 0 var(--space-xl);
+  font-size: var(--text-md);
+  backdrop-filter: blur(18px) saturate(1.35);
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--color-glint) 24%, transparent),
+    0 22px 48px color-mix(in oklab, var(--color-paper) 74%, transparent);
+  transition:
+    opacity 320ms var(--ease-out),
+    transform 300ms var(--ease-out),
+    border-color var(--dur-short) var(--ease-out),
+    background-color var(--dur-short) var(--ease-out);
+  transition-delay: calc(var(--node-i, 0) * 35ms), 0ms, 0ms, 0ms;
+}
+
+.js .cluster-overlay:not(.is-nodes-ready) .cluster-node {
+  opacity: 0;
+  transform: translate(-50%, -42%) scale(0.92);
+  pointer-events: none;
+  transition-delay: 0ms;
+}
+
+.cluster-node.is-current {
+  border-color: var(--color-accent);
+}
+
+.cluster-node.is-hovered,
+.cluster-node:hover {
+  transform: translate(-50%, -54%) scale(1.06);
+  border-color: var(--color-accent);
+  background-color: var(--color-paper-3);
+}
+
+.cluster-node:active {
+  transform: translate(-50%, -50%) scale(0.975);
+}
+
+@media (max-width: 60rem) {
+  .cluster-hud {
+    right: var(--space-lg);
+  }
+}
+
+@media (max-width: 40rem) {
+  .cluster-hud {
+    right: var(--space-md);
+  }
+
+  .cluster-node {
+    min-height: 48px;
+    min-width: 134px;
+    padding: 0 var(--space-md);
+    font-size: var(--text-sm);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -602,5 +892,9 @@ h3 {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+
+  [data-loop-toggle] {
+    display: none;
   }
 }

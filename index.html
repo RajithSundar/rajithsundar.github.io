@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Rajith Sundar, Applied AI and Backend Engineer</title>
-  <meta name="description" content="Portfolio of Rajith Sundar featuring Grantha Heritage Tracker, SwiftRAG visa screening, Vogue Trends, and Java financial ledgers.">
-  <meta name="theme-color" content="#191614">
+  <meta name="description" content="Portfolio of Rajith Sundar featuring TetherLM Android NPU sidecar, Grantha Heritage Tracker, SwiftRAG visa screening, and Vogue Trends.">
+  <meta name="theme-color" content="#12161c">
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
   <link href="https://api.fontshare.com/v2/css?f[]=clash-display@600&f[]=satoshi@400,500&display=swap" rel="stylesheet">
@@ -20,10 +20,7 @@
       <a class="wordmark" href="#main" aria-label="Rajith Sundar home">Rajith Sundar</a>
       <nav aria-label="Primary">
         <ul class="nav-links">
-          <li class="hide-phone"><a href="#grantha">Grantha</a></li>
-          <li class="hide-phone"><a href="#swiftrag">SwiftRAG</a></li>
-          <li class="hide-phone"><a href="#vogue">Vogue Trends</a></li>
-          <li class="hide-phone"><a href="#archive">Archive</a></li>
+          <li><button class="btn btn--quiet" type="button" data-cluster-toggle aria-pressed="false">Cluster</button></li>
           <li><a class="btn btn--quiet" href="./assets/Rajith_Sundar_Resume.pdf">Resume</a></li>
         </ul>
       </nav>
@@ -33,12 +30,15 @@
   <main id="main">
     <section class="hero" aria-labelledby="intro-title">
       <div class="container intro-grid">
-        <figure class="intro-portrait" data-slot="portrait" data-alt="Portrait of Rajith Sundar outdoors in sunlit foliage" data-reveal style="--i: 0">
-          <img src="./assets/face.jpg" width="1502" height="1502" alt="Rajith Sundar outdoors in warm sunlight" fetchpriority="high">
+        <figure class="holo-stage" data-holo-stage data-reveal style="--i: 0">
+          <canvas id="holo-canvas" class="holo-canvas" role="img" aria-label="Interactive 3D holographic particle cluster portrait of Rajith Sundar that scatters on cursor movement and regroups in real time"></canvas>
+          <div class="holo-controls">
+            <button class="btn btn--quiet" type="button" data-loop-toggle>Pause</button>
+          </div>
         </figure>
         <div class="intro-copy">
           <h1 id="intro-title" data-reveal style="--i: 1">Applied AI and backend craft.</h1>
-          <p class="lead" data-reveal style="--i: 2">Rajith Sundar engineers multilingual archive models, retrieval agents, and transactional backends.</p>
+          <p class="lead" data-reveal style="--i: 2">Rajith Sundar engineers on-device NPU runtimes, multilingual archive models, and transactional backends.</p>
           <div class="intro-actions" data-reveal style="--i: 3">
             <a class="btn" href="mailto:rajithsundarpillai@gmail.com">Email Rajith</a>
             <a class="btn btn--quiet" href="https://github.com/RajithSundar">Open GitHub</a>
@@ -47,7 +47,24 @@
       </div>
     </section>
 
-    <section id="grantha" class="band-elevated" aria-labelledby="grantha-title">
+    <section id="tetherlm" class="band-elevated" aria-labelledby="tether-title">
+      <div class="container work-split">
+        <div class="work-copy">
+          <h2 id="tether-title">TetherLM offloads agent logs to a phone NPU.</h2>
+          <p>Scrubs secrets locally and forwards noisy crash logs over a USB-C loopback tunnel to Gemma 4 on a Qualcomm Hexagon NPU, cutting cloud tokens by 98.1% with zero leaked credentials.</p>
+          <p class="stack-line">TypeScript, MCP, Android ADB, Hexagon HTP0, llama.cpp</p>
+          <div class="work-links">
+            <a class="text-link" href="https://github.com/RajithSundar/tetherlm">Open TetherLM repository</a>
+            <a class="text-link" href="https://www.npmjs.com/package/tetherlm">View npm package</a>
+          </div>
+        </div>
+        <figure class="product-frame" data-product data-slot="tetherlm-screen" data-alt="TetherLM live USB telemetry HUD showing 517 blocked secrets and 98.1 percent token reduction on Hexagon HTP0">
+          <img src="./assets/tetherlm.png" width="1920" height="1080" alt="" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="grantha" class="section-canvas" aria-labelledby="grantha-title">
       <div class="container">
         <div class="head-split">
           <h2 id="grantha-title">Grantha groups 13,358 Indian books without labels.</h2>
@@ -70,8 +87,11 @@
       </div>
     </section>
 
-    <section id="swiftrag" class="section-canvas" aria-labelledby="swiftrag-title">
-      <div class="container work-split">
+    <section id="swiftrag" class="band-elevated" aria-labelledby="swiftrag-title">
+      <div class="container work-split work-split--reverse">
+        <figure class="product-frame" data-product data-slot="swiftrag-screen" data-alt="SwiftVisa AI consultation screen showing 94 percent retrieval relevance and 214b readiness score">
+          <img src="./assets/swiftrag.png" width="2880" height="1800" alt="" loading="lazy">
+        </figure>
         <div class="work-copy">
           <h2 id="swiftrag-title">SwiftRAG audits visa risk against official manuals.</h2>
           <p>Tracks ten applicant pillars inside a LangGraph state machine and grounds US and UK 214(b) eligibility checks in ChromaDB policy chunks, cutting manual review time by 40%.</p>
@@ -80,17 +100,11 @@
             <a class="text-link" href="https://github.com/RajithSundar/SwiftRAG">Open SwiftRAG repository</a>
           </div>
         </div>
-        <figure class="product-frame" data-product data-slot="swiftrag-screen" data-alt="SwiftVisa AI consultation screen showing 94 percent retrieval relevance and 214b readiness score">
-          <img src="./assets/swiftrag.png" width="2880" height="1800" alt="" loading="lazy">
-        </figure>
       </div>
     </section>
 
-    <section id="vogue" class="band-elevated" aria-labelledby="vogue-title">
-      <div class="container work-split work-split--reverse">
-        <figure class="product-frame" data-product data-slot="vogue-screen" data-alt="Vogue Trends storefront showing the Gemini styling assistant">
-          <img src="./assets/vogue-trends.png" width="2880" height="1800" alt="" loading="lazy">
-        </figure>
+    <section id="vogue" class="section-canvas" aria-labelledby="vogue-title">
+      <div class="container work-split">
         <div class="work-copy">
           <h2 id="vogue-title">Vogue Trends pairs commerce with a Gemini stylist.</h2>
           <p>Combines catalog search, persistent cart state, and JWT inventory analytics with conversational outfit recommendations powered by Gemini 2.5 Flash.</p>
@@ -100,10 +114,13 @@
             <a class="text-link" href="https://github.com/RajithSundar/Vogue-Trends">Open Vogue Trends repository</a>
           </div>
         </div>
+        <figure class="product-frame" data-product data-slot="vogue-screen" data-alt="Vogue Trends storefront showing the Gemini styling assistant">
+          <img src="./assets/vogue-trends.png" width="2880" height="1800" alt="" loading="lazy">
+        </figure>
       </div>
     </section>
 
-    <section id="archive" class="section-archive" aria-labelledby="archive-title">
+    <section id="archive" class="band-elevated section-archive" aria-labelledby="archive-title">
       <div class="container">
         <div class="head-stack">
           <h2 id="archive-title">Four more systems in public code.</h2>
@@ -157,7 +174,7 @@
       </div>
     </section>
 
-    <section id="experience" class="band-elevated" aria-labelledby="exp-title">
+    <section id="experience" class="section-canvas" aria-labelledby="exp-title">
       <div class="container">
         <div class="head-stack">
           <h2 id="exp-title">Experience and academic record.</h2>
@@ -230,6 +247,10 @@
     </div>
   </footer>
 
+  <script src="./portrait-cloud.js"></script>
+  <script src="./hologram.js"></script>
+  <script src="./holo-ui.js"></script>
+  <script src="./cluster-nav.js"></script>
   <script>
     window.hallmarkSlots = (m) => {
       for (const [k, v] of Object.entries(m)) {
